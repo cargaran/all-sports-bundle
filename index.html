@@ -7,17 +7,17 @@
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#14213d" />
+<meta name="theme-color" content="#0B1F3A" />
 <title>All-Sports Postseason Bundle — Cargaran</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f7f5ef;--surface:#fffdf8;--surface-2:#efece2;--text:#1c2333;--dim:#5a6478;--border:#d9d4c3;--accent:#14213d;--accent-text:#f7f5ef;--gold:#b9821c;--live:#1e7d4f;--radius:10px}
-@media (prefers-color-scheme: dark){:root{--bg:#10182b;--surface:#182238;--surface-2:#1f2c47;--text:#ece7d9;--dim:#9aa5ba;--border:#33415e;--accent:#e0a526;--accent-text:#14213d;--gold:#e0a526;--live:#4cc38a}}
+:root{color-scheme:light dark;--bg:#FAF6EF;--surface:#FFFFFF;--surface-alt:#F1EAD9;--text:#14213A;--dim:#5B6B82;--border:#DDD3BD;--navy:#0B1F3A;--navy-text:#F4EFE4;--accent:#E85D1F;--accent-text:#FFFFFF;--gold:#C9920E;--st-in:#0B7A43;--st-bubble:#96690A;--st-next:#3E5C8A;--st-out:#5B6B82;--live:#C8102E;--radius:12px}
+@media (prefers-color-scheme: dark){:root{--bg:#081426;--surface:#0F2242;--surface-alt:#16305C;--text:#F0EAD9;--dim:#9FB0C6;--border:#27436E;--navy:#0B1F3A;--navy-text:#F4EFE4;--accent:#FF7A33;--accent-text:#14213A;--gold:#E0AA2E;--live:#C8102E}}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.font-body{font-family:"Source Serif 4",Georgia,serif}.tnum{font-variant-numeric:tabular-nums}
+.font-body{font-family:"Archivo",system-ui,sans-serif}.tnum{font-variant-numeric:tabular-nums}
 button{font-family:inherit;cursor:pointer;min-height:2rem}
 .wrap{max-width:768px;margin:0 auto;padding:0 16px 40px}
 .strip-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:4px double var(--text);padding:16px 0 8px}
@@ -35,26 +35,26 @@ input[type=search]{width:100%;border:1px solid var(--border);background:var(--su
 .school-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .school-top h4{margin:0;font-size:16px;font-weight:700}
 .follow-btn{flex-shrink:0;border-radius:999px;border:1px solid var(--border);background:none;color:var(--text);padding:4px 12px;font-size:12px;font-weight:600}
-.follow-btn.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.follow-btn.on{background:var(--navy);color:var(--navy-text);border-color:var(--navy)}
 .sport-line{font-size:14px;margin-top:6px}
 .sport-line b{font-weight:600}
-.sport-line .status{display:block;font-family:"Source Serif 4",Georgia,serif}
+.sport-line .status{display:block}
 .race-card{border-top:2px solid var(--text);padding:16px 0}
 .race-card h3{margin:0;font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
-.race-card h4{font-family:"Source Serif 4",Georgia,serif;font-size:20px;font-weight:600;line-height:1.3;margin:8px 0 0}
-.race-card p{font-family:"Source Serif 4",Georgia,serif;font-size:16px;line-height:1.55;margin:4px 0 0}
-.view-btn{margin-top:12px;background:var(--accent);color:var(--accent-text);border:0;border-radius:6px;padding:8px 16px;font-size:14px;font-weight:700}
+.race-card h4{font-size:20px;font-weight:600;line-height:1.3;margin:8px 0 0}
+.race-card p{font-size:16px;line-height:1.55;margin:4px 0 0}
+.view-btn{margin-top:12px;background:var(--navy);color:var(--navy-text);border:0;border-radius:6px;padding:8px 16px;font-size:14px;font-weight:700}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .nav button{border-radius:999px;border:1px solid var(--border);background:none;color:var(--text);padding:6px 14px;font-size:14px;font-weight:600}
-.nav button.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
-.format-box{background:var(--surface-2);border-radius:var(--radius);padding:16px;margin-top:16px}
+.nav button.on{background:var(--navy);color:var(--navy-text);border-color:var(--navy)}
+.format-box{background:var(--surface-alt);border-radius:var(--radius);padding:16px;margin-top:16px}
 .format-box h5{margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
-.format-box p{font-family:"Source Serif 4",Georgia,serif;font-size:14px;line-height:1.55}
-.bundle{margin-top:40px;background:var(--accent);color:var(--accent-text);border-radius:var(--radius);padding:20px}
+.format-box p{font-size:14px;line-height:1.55}
+.bundle{margin-top:40px;background:var(--navy);color:var(--navy-text);border-radius:var(--radius);padding:20px}
 .bundle .kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;opacity:.8;margin:0}
-.bundle h3{font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:600;line-height:1.3;margin:4px 0 0}
-.bundle p,.bundle li{font-family:"Source Serif 4",Georgia,serif;font-size:16px;line-height:1.55}
-.bundle button{margin-top:14px;background:var(--accent-text);color:var(--accent);border:0;border-radius:6px;padding:10px 18px;font-weight:700;font-size:14px}
+.bundle h3{font-size:24px;font-weight:600;line-height:1.3;margin:4px 0 0}
+.bundle p,.bundle li{font-size:16px;line-height:1.55}
+.bundle button{margin-top:14px;background:var(--navy-text);color:var(--navy);border:0;border-radius:6px;padding:10px 18px;font-weight:700;font-size:14px}
 footer{margin-top:32px;border-top:1px solid var(--border);padding-top:16px;font-size:12px;color:var(--dim);line-height:1.6}
 footer a{color:var(--dim)}
 .overlay{position:fixed;inset:0;background:rgba(10,14,24,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
@@ -63,8 +63,18 @@ footer a{color:var(--dim)}
 .ad-box{border:1.5px dashed var(--border);border-radius:12px;padding:16px;text-align:center;background:var(--bg)}
 .ad-count{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}
 .btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 16px;font-weight:700}
-.btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
-.flash{outline:3px solid var(--gold);outline-offset:2px}
+.btn.primary{background:var(--navy);color:var(--navy-text);border-color:var(--navy)}
+.flash{outline:3px solid var(--accent);outline-offset:2px}
+.srow{border-bottom:1px solid var(--border);padding:8px 0;min-height:48px}
+.srow-main{display:flex;align-items:center;gap:8px}
+.srow-name{font-size:15px;font-weight:700;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow-rating{font-size:12px;font-weight:800;white-space:nowrap}
+.srow-status{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.conf-block-h{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;background:none;border:0;border-bottom:1px solid var(--border);padding:10px 4px;text-align:left;font-family:"Archivo Narrow",sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.conf-block-h[aria-expanded="true"]{color:var(--text)}
+.conf-block-h .cb-meta{font-weight:600;white-space:nowrap}
+.conf-block-h .cb-chev{margin-left:auto}
+.showall{width:100%;margin-top:10px}
 </style>
 </head>
 <body>
@@ -151,6 +161,13 @@ function shortDate(iso){if(!iso)return "";var d=new Date(iso+"T00:00:00");return
 var data=lsGet("cache",null)||window.CARGARAN_SNAPSHOT;
 var follows=lsGet("follow",[]);
 var selected=null;
+/* list-redesign-v1 state (spec §2): module-level, survives render(); reset on sport switch (G5). */
+var pictureOpen={}, bundleOpenConfs={}, searchExpanded=false, lastSearchQuery=null;
+function followedConfsFor(k){
+  var out={};
+  ((data.sports[k]&&data.sports[k].schools)||[]).forEach(function(r){ if(r.conference&&follows.indexOf(r.school)>=0) out[r.conference]=1; });
+  return out;
+}
 
 function snapshotsOrdered(){
   var snaps=SPORT_ORDER.map(function(k){return data.sports[k]&&data.sports[k].snapshot;}).filter(Boolean);
@@ -184,18 +201,45 @@ function schoolRowHTML(entry){
 function raceCardHTML(s){
   return '<article class="race-card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline"><h3>'+esc(s.name)+'</h3>'+phaseChip(s)+'</div><p class="muted" style="font-family:Archivo;font-size:12px;text-transform:uppercase;letter-spacing:.06em">'+esc(s.seasonLabel)+(s.teamCount?' · '+s.teamCount+' teams tracked':'')+'</p><h4>'+esc(s.headline)+'</h4><p>'+esc(s.subheadline)+'</p><p style="font-family:Archivo;font-size:14px;color:var(--dim)"><b style="color:var(--text)">Next:</b> '+esc(s.nextMilestone)+(s.nextMilestoneDate?' ('+shortDate(s.nextMilestoneDate)+')':'')+'</p><button type="button" class="view-btn" data-open="'+esc(s.sport)+'">The '+esc(s.name)+' picture</button></article>';
 }
+/* Compact school row (spec §2.3) — used in the sport detail picture + census only.
+   Search results and Followed keep the full cross-sport card. */
+function compactSchoolRow(k,r){
+  var isF=follows.indexOf(r.school)>=0;
+  var h='<div class="srow" data-school="'+esc(r.school)+'"><div class="srow-main"><span class="srow-name">'+esc(r.school)+'</span>';
+  if(r.record)h+='<span class="tnum muted">'+esc(r.record)+'</span>';
+  if(r.rating!=null)h+='<span class="srow-rating">Cargaran Rating '+esc(r.rating)+(r.ratingRank?' (#'+esc(r.ratingRank)+')':'')+'</span>';
+  h+='<button type="button" class="follow-btn'+(isF?" on":"")+'" data-follow="'+esc(r.school)+'">'+(isF?"Following":"Follow")+'</button></div>';
+  if(r.status)h+='<div class="srow-status">'+esc(r.status)+'</div>';
+  return h+'</div>';
+}
 function detailHTML(k){
   var sd=data.sports[k]; if(!sd||!sd.snapshot) return '<p class="muted">No snapshot stored for this sport yet.</p>';
   var s=sd.snapshot;
-  var rows=sd.schools.map(function(r){return {school:r.school,sports:[{sport:k,conference:r.conference,record:r.record,status:r.status,rating:r.rating,ratingRank:r.ratingRank}]};});
-  return '<section aria-label="'+esc(shortName(k))+' detail"><button type="button" class="btn" data-open="">← All five races</button>'
+  var out='<section aria-label="'+esc(shortName(k))+' detail"><button type="button" class="btn" data-open="">← All five races</button>'
    +'<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-top:8px"><h3 style="margin:0;font-size:24px;font-weight:800;text-transform:uppercase">'+esc(s.name)+'</h3>'+phaseChip(s)+'</div>'
    +'<p class="muted" style="text-transform:uppercase;letter-spacing:.06em">'+esc(s.seasonLabel)+' · as of '+esc(s.asOf)+'</p>'
    +'<h4 class="font-body" style="font-size:24px;font-weight:600;line-height:1.3;margin:12px 0 0">'+esc(s.headline)+'</h4><p class="font-body" style="font-size:16px;line-height:1.55">'+esc(s.subheadline)+'</p>'
-   +'<div class="format-box"><h5>How the field works</h5><p>'+esc(s.fieldFormat)+'</p><p style="font-family:Archivo;font-size:14px;color:var(--dim)"><b style="color:var(--text)">Next milestone:</b> '+esc(s.nextMilestone)+'</p></div>'
-   +'<h5 style="font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:24px 0 0">Schools in this race</h5>'
-   +(rows.length?rows.map(schoolRowHTML).join(""):'<p class="muted">No schools indexed for this sport yet — the next refresh fills this in from the standings.</p>')
-   +'</section>';
+   +'<div class="format-box"><h5>How the field works</h5><p>'+esc(s.fieldFormat)+'</p><p style="font-family:Archivo;font-size:14px;color:var(--dim)"><b style="color:var(--text)">Next milestone:</b> '+esc(s.nextMilestone)+'</p></div>';
+  /* Block A — The picture (spec §2.1): rated schools by ratingRank, cap 40 + explicit Show-all. */
+  var pic=sd.schools.filter(function(r){return r.ratingRank!=null;}).slice().sort(function(a,b){return a.ratingRank-b.ratingRank;});
+  if(pic.length){
+    var shown=pictureOpen[k]?pic:pic.slice(0,40);
+    out+='<h3 class="sec-head">The picture</h3>'+shown.map(function(r){return compactSchoolRow(k,r);}).join("");
+    if(!pictureOpen[k]&&pic.length>40)out+='<button type="button" class="btn showall" data-picmore="'+esc(k)+'">Show all '+pic.length+' in the picture</button>';
+  }
+  /* Block B — All schools census (spec §2.1): collapsed conference blocks, same component as Big Dance §1.4. */
+  out+='<h3 class="sec-head">All schools · '+esc(shortName(k))+'</h3>';
+  if(!sd.schools.length)out+='<p class="muted">No schools indexed for this sport yet — the next refresh fills this in from the standings.</p>';
+  var groups={}, order=[];
+  sd.schools.forEach(function(r){var c=r.conference||"";if(!groups[c]){groups[c]=[];order.push(c);}groups[c].push(r);});
+  order.sort(function(a,b){return a<b?-1:(a>b?1:0);});
+  order.forEach(function(c){
+    var rows=groups[c].slice().sort(function(a,b){return a.school<b.school?-1:(a.school>b.school?1:0);});
+    var open=!!bundleOpenConfs[c];
+    out+='<button class="conf-block-h" type="button" data-bconf="'+esc(c)+'" aria-expanded="'+(open?"true":"false")+'">'+(c?'<span>'+esc(c)+'</span>':"")+'<span class="cb-meta">'+rows.length+' schools</span><span class="cb-chev">'+(open?"▾":"▸")+"</span></button>";
+    if(open)out+=rows.map(function(r){return compactSchoolRow(k,r);}).join("");
+  });
+  return out+'</section>';
 }
 function render(){
   var ordered=snapshotsOrdered();
@@ -218,7 +262,7 @@ function applySearch(jump){
   var inp=document.getElementById("school-search"); if(!inp) return;
   var q=inp.value||"";
   var resEl=document.getElementById("searchResults");
-  if(q.trim().length>=1) renderSearch(q); else if(resEl) resEl.innerHTML="";
+  if(q.trim().length>=1) renderSearch(q); else { if(resEl) resEl.innerHTML=""; searchExpanded=false; lastSearchQuery=null; }
   var cb=document.getElementById("clearSearchBtn"); if(cb) cb.style.display=q.trim()?"":"none";
   if(!jump) return;
   var res=searchSchools(q); if(!res.length) return;
@@ -226,14 +270,20 @@ function applySearch(jump){
   for(var i=0;i<res.length;i++){ if(res[i].school.toLowerCase()===ql){ pick=res[i]; break; } }
   if(!pick&&res.length===1) pick=res[0];
   if(!pick) return;
+  /* list-redesign-v1 (spec §2.2): if the pick sits past the rendered cap, expand before jumping. */
+  if(res.indexOf(pick)>=10&&!searchExpanded){ searchExpanded=true; renderSearch(q); }
   var rows=document.querySelectorAll('[data-school="'+pick.school+'"]');
   var row=rows&&rows.length?rows[0]:null;
   if(row){ if(row.scrollIntoView) row.scrollIntoView({behavior:"smooth",block:"center"}); if(row.classList) row.classList.add("flash"); setTimeout(function(){ if(row.classList) row.classList.remove("flash"); },2000); }
 }
 function renderSearch(q){
   var el=document.getElementById("searchResults"); if(!el) return;
+  if(q!==lastSearchQuery){ searchExpanded=false; lastSearchQuery=q; }
   var res=searchSchools(q);
-  el.innerHTML=res.length?res.map(schoolRowHTML).join(""):'<p class="muted" style="margin-top:12px">No school in the index matches “'+esc(q.trim())+'” yet. The index grows with every refresh.</p>';
+  if(!res.length){ el.innerHTML='<p class="muted" style="margin-top:12px">No school in the index matches “'+esc(q.trim())+'” yet. The index grows with every refresh.</p>'; return; }
+  /* list-redesign-v1 (spec §2.2): first 10 cards + explicit Show-all; searchSchools' 25-cap unchanged. */
+  var shown=searchExpanded?res:res.slice(0,10);
+  el.innerHTML=shown.map(schoolRowHTML).join("")+((!searchExpanded&&res.length>10)?'<button type="button" class="btn showall" data-searchall="">Show all '+res.length+' matches</button>':"");
 }
 function toggleFollow(name){
   var i=follows.indexOf(name);
@@ -291,8 +341,14 @@ if(typeof document!=="undefined"&&document.getElementById){
   document.addEventListener("click",function(e){
     var f=e.target.closest?e.target.closest("[data-follow]"):null;
     if(f){ toggleFollow(f.getAttribute("data-follow")); return; }
+    var pm=e.target.closest?e.target.closest("[data-picmore]"):null;
+    if(pm){ pictureOpen[pm.getAttribute("data-picmore")]=1; render(); return; }
+    var bc=e.target.closest?e.target.closest("[data-bconf]"):null;
+    if(bc){ var c=bc.getAttribute("data-bconf"); if(bundleOpenConfs[c]) delete bundleOpenConfs[c]; else bundleOpenConfs[c]=1; render(); return; }
+    var sa=e.target.closest?e.target.closest("[data-searchall]"):null;
+    if(sa){ searchExpanded=true; var inp2=document.getElementById("school-search"); if(inp2) renderSearch(inp2.value); return; }
     var o=e.target.closest?e.target.closest("[data-open]"):null;
-    if(o){ var v=o.getAttribute("data-open"); selected=v?v:null; render(); if(window.scrollTo) window.scrollTo(0,0); }
+    if(o){ var v=o.getAttribute("data-open"); selected=v?v:null; if(selected){ pictureOpen={}; bundleOpenConfs=followedConfsFor(selected); } render(); if(window.scrollTo) window.scrollTo(0,0); }
   });
   var inp=document.getElementById("school-search");
   if(inp){
@@ -310,7 +366,7 @@ if(typeof document!=="undefined"&&document.getElementById){
   render(); refreshLive(); initAds();
   if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
 }
-window.__bundle={searchSchools:searchSchools,parseEspnStandings:parseEspnStandings,mergeLive:mergeLive,shouldShowAd:shouldShowAd,toggleFollow:toggleFollow,schoolRowHTML:schoolRowHTML,raceCardHTML:raceCardHTML,detailHTML:detailHTML,getData:function(){return data;},getFollows:function(){return follows.slice();}};
+window.__bundle={searchSchools:searchSchools,parseEspnStandings:parseEspnStandings,mergeLive:mergeLive,shouldShowAd:shouldShowAd,toggleFollow:toggleFollow,schoolRowHTML:schoolRowHTML,raceCardHTML:raceCardHTML,detailHTML:detailHTML,getData:function(){return data;},getFollows:function(){return follows.slice();},getDetailState:function(){return {pictureOpen:pictureOpen,bundleOpenConfs:bundleOpenConfs,searchExpanded:searchExpanded};}};
 })();
 </script>
 </body>
