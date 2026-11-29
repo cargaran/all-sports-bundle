@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#14213d" />
+<title>All-Sports Postseason Bundle — Cargaran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f7f5ef;--surface:#fffdf8;--surface-2:#efece2;--text:#1c2333;--dim:#5a6478;--border:#d9d4c3;--accent:#14213d;--accent-text:#f7f5ef;--gold:#b9821c;--live:#1e7d4f;--radius:10px}
+@media (prefers-color-scheme: dark){:root{--bg:#10182b;--surface:#182238;--surface-2:#1f2c47;--text:#ece7d9;--dim:#9aa5ba;--border:#33415e;--accent:#e0a526;--accent-text:#14213d;--gold:#e0a526;--live:#4cc38a}}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.font-body{font-family:"Source Serif 4",Georgia,serif}.tnum{font-variant-numeric:tabular-nums}
+button{font-family:inherit;cursor:pointer;min-height:2rem}
+.wrap{max-width:768px;margin:0 auto;padding:0 16px 40px}
+.strip-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:4px double var(--text);padding:16px 0 8px}
+.strip-head h2,.sec-head{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;margin:0}
+.sec-head{border-bottom:2px solid var(--text);padding-bottom:4px;margin-top:32px}
+.muted{color:var(--dim);font-size:12px}
+.rowbtn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);color:var(--text)}
+.rowbtn b{font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:999px;background:var(--dim);display:inline-block}
+.dot.live{background:var(--live)}.dot.upcoming{background:var(--gold)}
+input[type=search]{width:100%;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius);padding:10px 12px;font-size:16px;margin-top:8px;min-height:2rem}
+.school-row{border-top:1px solid var(--border);padding:12px 0}
+.school-row:first-child{border-top:0}
+.school-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.school-top h4{margin:0;font-size:16px;font-weight:700}
+.follow-btn{flex-shrink:0;border-radius:999px;border:1px solid var(--border);background:none;color:var(--text);padding:4px 12px;font-size:12px;font-weight:600}
+.follow-btn.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.sport-line{font-size:14px;margin-top:6px}
+.sport-line b{font-weight:600}
+.sport-line .status{display:block;font-family:"Source Serif 4",Georgia,serif}
+.race-card{border-top:2px solid var(--text);padding:16px 0}
+.race-card h3{margin:0;font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.race-card h4{font-family:"Source Serif 4",Georgia,serif;font-size:20px;font-weight:600;line-height:1.3;margin:8px 0 0}
+.race-card p{font-family:"Source Serif 4",Georgia,serif;font-size:16px;line-height:1.55;margin:4px 0 0}
+.view-btn{margin-top:12px;background:var(--accent);color:var(--accent-text);border:0;border-radius:6px;padding:8px 16px;font-size:14px;font-weight:700}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.nav button{border-radius:999px;border:1px solid var(--border);background:none;color:var(--text);padding:6px 14px;font-size:14px;font-weight:600}
+.nav button.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.format-box{background:var(--surface-2);border-radius:var(--radius);padding:16px;margin-top:16px}
+.format-box h5{margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.format-box p{font-family:"Source Serif 4",Georgia,serif;font-size:14px;line-height:1.55}
+.bundle{margin-top:40px;background:var(--accent);color:var(--accent-text);border-radius:var(--radius);padding:20px}
+.bundle .kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;opacity:.8;margin:0}
+.bundle h3{font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:600;line-height:1.3;margin:4px 0 0}
+.bundle p,.bundle li{font-family:"Source Serif 4",Georgia,serif;font-size:16px;line-height:1.55}
+.bundle button{margin-top:14px;background:var(--accent-text);color:var(--accent);border:0;border-radius:6px;padding:10px 18px;font-weight:700;font-size:14px}
+footer{margin-top:32px;border-top:1px solid var(--border);padding-top:16px;font-size:12px;color:var(--dim);line-height:1.6}
+footer a{color:var(--dim)}
+.overlay{position:fixed;inset:0;background:rgba(10,14,24,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.overlay.open{display:flex}
+.sheet{background:var(--surface);color:var(--text);border-radius:16px;padding:22px;max-width:480px;width:100%}
+.ad-box{border:1.5px dashed var(--border);border-radius:12px;padding:16px;text-align:center;background:var(--bg)}
+.ad-count{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 16px;font-weight:700}
+.btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section aria-label="Right now across all five races">
+    <div class="strip-head"><h2>Right now</h2><span class="muted">Five races · one screen</span></div>
+    <div id="rightNow"></div>
+  </section>
+
+  <section aria-label="Find your school">
+    <h3 class="sec-head">Find your school</h3>
+    <p class="font-body" style="font-size:14px;color:var(--dim)" id="searchBlurb">One search across all five races. Follow a school and its football, basketball, baseball, and softball pictures sit together on this page.</p>
+    <label for="school-search" style="position:absolute;left:-9999px">Search for a school</label>
+    <input id="school-search" type="search" placeholder="Try BYU, Texas, Utah…" autocomplete="off" />
+    <div id="searchResults"></div>
+  </section>
+
+  <section aria-label="Schools you follow" id="followedSection" style="display:none">
+    <h3 class="sec-head">Your schools, every sport</h3>
+    <div id="followed"></div>
+  </section>
+
+  <nav aria-label="Choose a sport" class="nav" id="sportNav"></nav>
+  <div id="main"></div>
+
+  <section aria-label="The bundle" class="bundle">
+    <p class="kicker">The bundle</p>
+    <h3>All five races. One app. About a dollar a month.</h3>
+    <p>Each sport also lives on its own as a free app — Path to the Postseason, Path to the Big Dance, Path to Omaha, Path to OKC — supported by a single ad when you open it (never on your first open, never more than once an hour). The bundle is the paid version of the same idea: every sport in one place, and no ads at all, for roughly $1 a month through the Microsoft Store.</p>
+    <ul>
+      <li>Football, men's and women's basketball, baseball, softball</li>
+      <li>One school search that follows your team across every sport</li>
+      <li>The same refresh engine: weekly, and daily when games are being played</li>
+      <li>No ads — the subscription is the whole business model</li>
+      <li>Follow alerts for the schools you track across every sport</li>
+    </ul>
+    <button type="button" id="bundleBtn">Available at launch in the store</button>
+    <p id="bundleNote" style="display:none;font-size:14px">The bundle subscription will be available at launch in the Microsoft Store — about $1/month, all four sports in one app, no ads for subscribers, follow alerts included.</p>
+  </section>
+
+  <footer>
+    <p id="asOfLine">Data as of —</p>
+    <p>Picture refreshes weekly in season, and daily when games are being played. Postseason status lines are curated from the snapshot; live records refresh from ESPN on every open.</p>
+    <p><b>All-Sports Postseason Bundle</b> by Cargaran · <a href="https://muse.ai/s/cargaran-privacy-policies-bxn6yr32nxfxd3/Yr1BlH4d2e_Ij47E-6pFnceC9TTk2ppeSZ08MAP-DOQ#all-sports-postseason-bundle">Privacy Policy</a></p>
+  </footer>
+</div>
+
+<div class="overlay" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adTitle">
+  <div class="sheet">
+    <h2 id="adTitle" style="margin:0 0 6px">A quick break</h2>
+    <div class="ad-box">
+      <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700">Advertisement</div>
+      <p class="font-body">In the store app a short ad plays here. Bundle subscribers never see ads at all.</p>
+      <div class="ad-count" id="adCount">Please wait…</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn primary" id="adClose" disabled style="flex:1">Close</button></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+var PREFIX="cargaran.bundle.";
+var SPORT_ORDER=["football","mens-basketball","womens-basketball","baseball","softball"];
+var PHASE_RANK={live:0,upcoming:1,final:2,offseason:3};
+var ESPN_URLS={
+ "football":"https://site.api.espn.com/apis/v2/sports/football/college-football/standings?season=2026",
+ "mens-basketball":"https://site.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2026",
+ "womens-basketball":"https://site.api.espn.com/apis/v2/sports/basketball/womens-college-basketball/standings?season=2026",
+ "baseball":"https://site.api.espn.com/apis/v2/sports/baseball/college-baseball/standings?season=2026",
+ "softball":"https://site.api.espn.com/apis/v2/sports/baseball/college-softball/standings?season=2026"
+};
+function lsGet(k,d){try{var v=localStorage.getItem(PREFIX+k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v));}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function shortName(k){return {"football":"Football","mens-basketball":"Men's basketball","womens-basketball":"Women's basketball","baseball":"Baseball","softball":"Softball"}[k]||k;}
+function shortDate(iso){if(!iso)return "";var d=new Date(iso+"T00:00:00");return isNaN(d.getTime())?"":d.toLocaleDateString("en-US",{month:"short",day:"numeric"});}
+
+var data=lsGet("cache",null)||window.CARGARAN_SNAPSHOT;
+var follows=lsGet("follow",[]);
+var selected=null;
+
+function snapshotsOrdered(){
+  var snaps=SPORT_ORDER.map(function(k){return data.sports[k]&&data.sports[k].snapshot;}).filter(Boolean);
+  return snaps.slice().sort(function(a,b){var p=(PHASE_RANK[a.phase]==null?9:PHASE_RANK[a.phase])-(PHASE_RANK[b.phase]==null?9:PHASE_RANK[b.phase]);return p!==0?p:SPORT_ORDER.indexOf(a.sport)-SPORT_ORDER.indexOf(b.sport);});
+}
+function phaseChip(s){var cls=s.phase==="live"?" live":(s.phase==="upcoming"?" upcoming":"");return '<span class="chip"><span class="dot'+cls+'"></span>'+esc(s.phaseLabel)+'</span>';}
+function schoolSportsRows(school){
+  var out=[];
+  SPORT_ORDER.forEach(function(k){var rows=(data.sports[k]&&data.sports[k].schools)||[];for(var i=0;i<rows.length;i++){if(rows[i].school===school){out.push({sport:k,conference:rows[i].conference,record:rows[i].record,status:rows[i].status,rating:rows[i].rating,ratingRank:rows[i].ratingRank});break;}}});
+  return out;
+}
+function searchSchools(q){
+  q=q.trim().toLowerCase(); if(q.length<2) return [];
+  var names={};
+  SPORT_ORDER.forEach(function(k){((data.sports[k]&&data.sports[k].schools)||[]).forEach(function(r){if(r.school.toLowerCase().indexOf(q)>=0) names[r.school]=1;});});
+  return Object.keys(names).map(function(n){return {school:n,sports:schoolSportsRows(n)};}).sort(function(a,b){return b.sports.length-a.sports.length||a.school.localeCompare(b.school);}).slice(0,25);
+}
+function schoolRowHTML(entry){
+  var isF=follows.indexOf(entry.school)>=0;
+  var lis=entry.sports.map(function(s){
+    var h='<li class="sport-line"><b>'+esc(shortName(s.sport))+'</b>';
+    if(s.record)h+=' <span class="tnum muted">· '+esc(s.record)+'</span>';
+    if(s.conference)h+=' <span class="muted">· '+esc(s.conference)+'</span>';
+    if(s.rating!=null)h+=' <span class="muted">· Cargaran Rating '+esc(s.rating)+(s.ratingRank?' (#'+esc(s.ratingRank)+')':'')+'</span>';
+    if(s.status)h+='<span class="status">'+esc(s.status)+'</span>';
+    return h+'</li>';
+  }).join("");
+  if(!entry.sports.length) lis='<li class="sport-line muted">Not in the index yet — the next refresh will place this school.</li>';
+  return '<div class="school-row" data-school="'+esc(entry.school)+'"><div class="school-top"><h4>'+esc(entry.school)+'</h4><button type="button" class="follow-btn'+(isF?" on":"")+'" data-follow="'+esc(entry.school)+'">'+(isF?"Following":"Follow")+'</button></div><ul style="list-style:none;margin:4px 0 0;padding:0">'+lis+'</ul></div>';
+}
+function raceCardHTML(s){
+  return '<article class="race-card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline"><h3>'+esc(s.name)+'</h3>'+phaseChip(s)+'</div><p class="muted" style="font-family:Archivo;font-size:12px;text-transform:uppercase;letter-spacing:.06em">'+esc(s.seasonLabel)+(s.teamCount?' · '+s.teamCount+' teams tracked':'')+'</p><h4>'+esc(s.headline)+'</h4><p>'+esc(s.subheadline)+'</p><p style="font-family:Archivo;font-size:14px;color:var(--dim)"><b style="color:var(--text)">Next:</b> '+esc(s.nextMilestone)+(s.nextMilestoneDate?' ('+shortDate(s.nextMilestoneDate)+')':'')+'</p><button type="button" class="view-btn" data-open="'+esc(s.sport)+'">The '+esc(s.name)+' picture</button></article>';
+}
+function detailHTML(k){
+  var sd=data.sports[k]; if(!sd||!sd.snapshot) return '<p class="muted">No snapshot stored for this sport yet.</p>';
+  var s=sd.snapshot;
+  var rows=sd.schools.map(function(r){return {school:r.school,sports:[{sport:k,conference:r.conference,record:r.record,status:r.status,rating:r.rating,ratingRank:r.ratingRank}]};});
+  return '<section aria-label="'+esc(shortName(k))+' detail"><button type="button" class="btn" data-open="">← All five races</button>'
+   +'<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-top:8px"><h3 style="margin:0;font-size:24px;font-weight:800;text-transform:uppercase">'+esc(s.name)+'</h3>'+phaseChip(s)+'</div>'
+   +'<p class="muted" style="text-transform:uppercase;letter-spacing:.06em">'+esc(s.seasonLabel)+' · as of '+esc(s.asOf)+'</p>'
+   +'<h4 class="font-body" style="font-size:24px;font-weight:600;line-height:1.3;margin:12px 0 0">'+esc(s.headline)+'</h4><p class="font-body" style="font-size:16px;line-height:1.55">'+esc(s.subheadline)+'</p>'
+   +'<div class="format-box"><h5>How the field works</h5><p>'+esc(s.fieldFormat)+'</p><p style="font-family:Archivo;font-size:14px;color:var(--dim)"><b style="color:var(--text)">Next milestone:</b> '+esc(s.nextMilestone)+'</p></div>'
+   +'<h5 style="font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:24px 0 0">Schools in this race</h5>'
+   +(rows.length?rows.map(schoolRowHTML).join(""):'<p class="muted">No schools indexed for this sport yet — the next refresh fills this in from the standings.</p>')
+   +'</section>';
+}
+function render(){
+  var ordered=snapshotsOrdered();
+  var rn=document.getElementById("rightNow"); if(rn) rn.innerHTML=ordered.map(function(s){return '<button type="button" class="rowbtn" data-open="'+esc(s.sport)+'"><b>'+esc(s.name)+'</b><span style="display:flex;gap:12px;align-items:center"><span class="tnum muted">'+shortDate(s.nextMilestoneDate)+'</span>'+phaseChip(s)+'</span></button>';}).join("");
+  var nav=document.getElementById("sportNav");
+  if(nav) nav.innerHTML='<button type="button" data-open="" class="'+(selected===null?"on":"")+'">All sports</button>'+ordered.map(function(s){return '<button type="button" data-open="'+esc(s.sport)+'" class="'+(selected===s.sport?"on":"")+'">'+esc(s.name)+'</button>';}).join("");
+  var main=document.getElementById("main");
+  if(main) main.innerHTML=selected?detailHTML(selected):'<section aria-label="All five postseason races">'+ordered.map(raceCardHTML).join("")+'</section>';
+  var favEntries=follows.slice().sort().map(function(n){return {school:n,sports:schoolSportsRows(n)};});
+  var fs=document.getElementById("followedSection"), fel=document.getElementById("followed");
+  if(fs&&fel){ fs.style.display=favEntries.length?"":"none"; fel.innerHTML=favEntries.map(schoolRowHTML).join(""); }
+  var blurb=document.getElementById("searchBlurb");
+  if(blurb&&data.schoolCount) blurb.textContent="One search across all five races — "+data.schoolCount+" schools indexed. Follow a school and its football, basketball, baseball, and softball pictures sit together on this page.";
+  var asof=document.getElementById("asOfLine"); if(asof) asof.textContent="Data as of "+(data.asOf||"");
+  var inp=document.getElementById("school-search");
+  if(inp&&inp.value.trim().length>=2) renderSearch(inp.value);
+}
+function renderSearch(q){
+  var el=document.getElementById("searchResults"); if(!el) return;
+  var res=searchSchools(q);
+  el.innerHTML=res.length?res.map(schoolRowHTML).join(""):'<p class="muted" style="margin-top:12px">No school in the index matches “'+esc(q.trim())+'” yet. The index grows with every refresh.</p>';
+}
+function toggleFollow(name){
+  var i=follows.indexOf(name);
+  if(i>=0) follows.splice(i,1); else follows.push(name);
+  lsSet("follow",follows); render();
+}
+// ---- ESPN live merge ----
+function parseEspnStandings(d){
+  var out=[];
+  function push(entries){(entries||[]).forEach(function(e){
+    var t=e.team||{}; if(!t.id) return;
+    var overall=null,wins=null,losses=null;
+    (e.stats||[]).forEach(function(s){ if(s.type==="overall"||s.name==="overall") overall=s.summary; if(s.type==="wins"||s.name==="wins") wins=s.displayValue; if(s.type==="losses"||s.name==="losses") losses=s.displayValue; });
+    var rec=null; if(overall&&/^\d+-\d+/.test(overall)) rec=overall; else if(wins!=null&&losses!=null) rec=wins+"-"+losses;
+    out.push({espnId:String(t.id),school:t.location||t.displayName||"",record:rec});
+  });}
+  (d.children||[]).forEach(function(c){ if(c.standings&&c.standings.entries) push(c.standings.entries); (c.children||[]).forEach(function(g){ if(g.standings&&g.standings.entries) push(g.standings.entries); }); });
+  return out;
+}
+function mergeLive(sport,rows){
+  var byId={}; rows.forEach(function(r){byId[r.espnId]=r;});
+  var changed=0;
+  ((data.sports[sport]&&data.sports[sport].schools)||[]).forEach(function(r){ var live=r.espnId&&byId[String(r.espnId)]; if(live&&live.record&&live.record!==r.record){ r.record=live.record; changed++; } });
+  return changed;
+}
+function refreshLive(){
+  if(typeof fetch!=="function") return;
+  var keys=Object.keys(ESPN_URLS), done=0, any=false;
+  keys.forEach(function(k){
+    fetch(ESPN_URLS[k]).then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(j){ var n=mergeLive(k,parseEspnStandings(j)); if(n>0) any=true; }
+    }).catch(function(){}).then(function(){
+      done++; if(done===keys.length&&any){ data.asOf=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}); lsSet("cache",data); render(); }
+    });
+  });
+}
+// ---- Ad gate ----
+function shouldShowAd(st,now){ return st.opens>=2 && (now-(st.lastAd||0))>=3600000; }
+function initAds(){
+  var st=lsGet("adstate",{opens:0,lastAd:0}); st.opens++; lsSet("adstate",st);
+  function maybe(){
+    var cur=lsGet("adstate",{opens:0,lastAd:0});
+    if(!shouldShowAd(cur,Date.now())) return;
+    cur.lastAd=Date.now(); lsSet("adstate",cur);
+    var m=document.getElementById("adModal"); if(!m) return; m.classList.add("open");
+    var c=document.getElementById("adCount"), b=document.getElementById("adClose"), left=3;
+    if(b) b.disabled=true; if(c) c.textContent="You can close this in "+left+"s…";
+    var iv=setInterval(function(){ left--; if(left<=0){ clearInterval(iv); if(c)c.textContent="Thanks for your support."; if(b)b.disabled=false; } else if(c) c.textContent="You can close this in "+left+"s…"; },1000);
+  }
+  setTimeout(maybe,1200);
+  setInterval(maybe,3600000);
+}
+// ---- Wiring ----
+if(typeof document!=="undefined"&&document.getElementById){
+  document.addEventListener("click",function(e){
+    var f=e.target.closest?e.target.closest("[data-follow]"):null;
+    if(f){ toggleFollow(f.getAttribute("data-follow")); return; }
+    var o=e.target.closest?e.target.closest("[data-open]"):null;
+    if(o){ var v=o.getAttribute("data-open"); selected=v?v:null; render(); if(window.scrollTo) window.scrollTo(0,0); }
+  });
+  var inp=document.getElementById("school-search");
+  if(inp) inp.addEventListener("input",function(){ if(inp.value.trim().length>=2) renderSearch(inp.value); else {var el=document.getElementById("searchResults"); if(el) el.innerHTML="";} });
+  var bb=document.getElementById("bundleBtn");
+  if(bb) bb.addEventListener("click",function(){ var n=document.getElementById("bundleNote"); if(n) n.style.display=""; });
+  var ac=document.getElementById("adClose");
+  if(ac) ac.addEventListener("click",function(){ var m=document.getElementById("adModal"); if(m) m.classList.remove("open"); });
+  render(); refreshLive(); initAds();
+  if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
+}
+window.__bundle={searchSchools:searchSchools,parseEspnStandings:parseEspnStandings,mergeLive:mergeLive,shouldShowAd:shouldShowAd,toggleFollow:toggleFollow,schoolRowHTML:schoolRowHTML,raceCardHTML:raceCardHTML,detailHTML:detailHTML,getData:function(){return data;},getFollows:function(){return follows.slice();}};
+})();
+</script>
+</body>
+</html>
