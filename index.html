@@ -68,6 +68,10 @@ footer a{color:var(--dim)}
 .srow{border-bottom:1px solid var(--border);padding:8px 0;min-height:48px}
 .srow-main{display:flex;align-items:center;gap:8px}
 .srow-name{font-size:15px;font-weight:700;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* team-logos-v1: .teamlogo component (style guide §6.10) */
+.teamlogo{position:relative;display:inline-flex;flex:none;width:24px;height:24px;border-radius:6px;background:#fff;border:1px solid var(--border);overflow:hidden;align-items:center;justify-content:center;vertical-align:-6px;margin-right:6px}
+.teamlogo .tl-ini{font-size:9px;font-weight:800;letter-spacing:.02em;color:#5B6B82}
+.teamlogo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:1px;background:#fff}
 .srow-rating{font-size:12px;font-weight:800;white-space:nowrap}
 .srow-status{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .conf-block-h{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;background:none;border:0;border-bottom:1px solid var(--border);padding:10px 4px;text-align:left;font-family:"Archivo Narrow",sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
@@ -174,6 +178,32 @@ function snapshotsOrdered(){
   return snaps.slice().sort(function(a,b){var p=(PHASE_RANK[a.phase]==null?9:PHASE_RANK[a.phase])-(PHASE_RANK[b.phase]==null?9:PHASE_RANK[b.phase]);return p!==0?p:SPORT_ORDER.indexOf(a.sport)-SPORT_ORDER.indexOf(b.sport);});
 }
 function phaseChip(s){var cls=s.phase==="live"?" live":(s.phase==="upcoming"?" upcoming":"");return '<span class="chip"><span class="dot'+cls+'"></span>'+esc(s.phaseLabel)+'</span>';}
+/* team-logos-v1: hotlinked ESPN logo with initials-chip fallback (§6.10).
+   Football/basketball espnId IS the canonical logo id; baseball/softball
+   rows carry logoId (see data.js). Maps come from the bundled snapshot so
+   rows from an older cached data copy still resolve. */
+var LOGO_BASE="https://a.espncdn.com/i/teamlogos/ncaa/500/";
+function initialsOf(name){var w=String(name||"").split(/\s+/).filter(Boolean);if(!w.length)return "?";if(w.length===1)return w[0].slice(0,2).toUpperCase();return (w[0].charAt(0)+w[1].charAt(0)).toUpperCase();}
+function rowLogoId(k,r){
+  if(k==="baseball"||k==="softball") return r.logoId||null;
+  return r.espnId||null;
+}
+var SCHOOL_LOGO={}, SPORT_LOGO={};
+(function(){
+  var snap=window.CARGARAN_SNAPSHOT; if(!snap||!snap.sports) return;
+  Object.keys(snap.sports).forEach(function(k){
+    ((snap.sports[k]&&snap.sports[k].schools)||[]).forEach(function(r){
+      var lid=rowLogoId(k,r); if(!lid) return;
+      if(!SCHOOL_LOGO[r.school]) SCHOOL_LOGO[r.school]=lid;
+      if(r.espnId) SPORT_LOGO[k+"|"+r.espnId]=lid;
+    });
+  });
+})();
+function teamLogoHTML(id,label){
+  var h='<span class="teamlogo" aria-hidden="true"><span class="tl-ini">'+esc(initialsOf(label))+'</span>';
+  if(id)h+='<img src="'+LOGO_BASE+id+'.png" alt="" loading="lazy" onerror="this.remove()">';
+  return h+'</span>';
+}
 function schoolSportsRows(school){
   var out=[];
   SPORT_ORDER.forEach(function(k){var rows=(data.sports[k]&&data.sports[k].schools)||[];for(var i=0;i<rows.length;i++){if(rows[i].school===school){out.push({sport:k,conference:rows[i].conference,record:rows[i].record,status:rows[i].status,rating:rows[i].rating,ratingRank:rows[i].ratingRank});break;}}});
@@ -196,7 +226,7 @@ function schoolRowHTML(entry){
     return h+'</li>';
   }).join("");
   if(!entry.sports.length) lis='<li class="sport-line muted">Not in the index yet — the next refresh will place this school.</li>';
-  return '<div class="school-row" data-school="'+esc(entry.school)+'"><div class="school-top"><h4>'+esc(entry.school)+'</h4><button type="button" class="follow-btn'+(isF?" on":"")+'" data-follow="'+esc(entry.school)+'">'+(isF?"Following":"Follow")+'</button></div><ul style="list-style:none;margin:4px 0 0;padding:0">'+lis+'</ul></div>';
+  return '<div class="school-row" data-school="'+esc(entry.school)+'"><div class="school-top"><h4>'+teamLogoHTML(SCHOOL_LOGO[entry.school]||null, entry.school)+esc(entry.school)+'</h4><button type="button" class="follow-btn'+(isF?" on":"")+'" data-follow="'+esc(entry.school)+'">'+(isF?"Following":"Follow")+'</button></div><ul style="list-style:none;margin:4px 0 0;padding:0">'+lis+'</ul></div>';
 }
 function raceCardHTML(s){
   return '<article class="race-card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline"><h3>'+esc(s.name)+'</h3>'+phaseChip(s)+'</div><p class="muted" style="font-family:Archivo;font-size:12px;text-transform:uppercase;letter-spacing:.06em">'+esc(s.seasonLabel)+(s.teamCount?' · '+s.teamCount+' teams tracked':'')+'</p><h4>'+esc(s.headline)+'</h4><p>'+esc(s.subheadline)+'</p><p style="font-family:Archivo;font-size:14px;color:var(--dim)"><b style="color:var(--text)">Next:</b> '+esc(s.nextMilestone)+(s.nextMilestoneDate?' ('+shortDate(s.nextMilestoneDate)+')':'')+'</p><button type="button" class="view-btn" data-open="'+esc(s.sport)+'">The '+esc(s.name)+' picture</button></article>';
@@ -205,7 +235,8 @@ function raceCardHTML(s){
    Search results and Followed keep the full cross-sport card. */
 function compactSchoolRow(k,r){
   var isF=follows.indexOf(r.school)>=0;
-  var h='<div class="srow" data-school="'+esc(r.school)+'"><div class="srow-main"><span class="srow-name">'+esc(r.school)+'</span>';
+  var lid=rowLogoId(k,r)||(r.espnId?SPORT_LOGO[k+"|"+r.espnId]:null)||null;
+  var h='<div class="srow" data-school="'+esc(r.school)+'"><div class="srow-main">'+teamLogoHTML(lid, r.school)+'<span class="srow-name">'+esc(r.school)+'</span>';
   if(r.record)h+='<span class="tnum muted">'+esc(r.record)+'</span>';
   if(r.rating!=null)h+='<span class="srow-rating">Cargaran Rating '+esc(r.rating)+(r.ratingRank?' (#'+esc(r.ratingRank)+')':'')+'</span>';
   h+='<button type="button" class="follow-btn'+(isF?" on":"")+'" data-follow="'+esc(r.school)+'">'+(isF?"Following":"Follow")+'</button></div>';
