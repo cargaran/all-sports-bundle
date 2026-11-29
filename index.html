@@ -64,6 +64,7 @@ footer a{color:var(--dim)}
 .ad-count{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}
 .btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 16px;font-weight:700}
 .btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.flash{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -78,6 +79,10 @@ footer a{color:var(--dim)}
     <p class="font-body" style="font-size:14px;color:var(--dim)" id="searchBlurb">One search across all five races. Follow a school and its football, basketball, baseball, and softball pictures sit together on this page.</p>
     <label for="school-search" style="position:absolute;left:-9999px">Search for a school</label>
     <input id="school-search" type="search" placeholder="Try BYU, Texas, Utah…" autocomplete="off" />
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button type="button" class="btn primary" id="searchBtn">Search</button>
+      <button type="button" class="btn" id="clearSearchBtn" style="display:none">Clear</button>
+    </div>
     <div id="searchResults"></div>
   </section>
 
@@ -158,7 +163,7 @@ function schoolSportsRows(school){
   return out;
 }
 function searchSchools(q){
-  q=q.trim().toLowerCase(); if(q.length<2) return [];
+  q=q.trim().toLowerCase(); if(q.length<1) return [];
   var names={};
   SPORT_ORDER.forEach(function(k){((data.sports[k]&&data.sports[k].schools)||[]).forEach(function(r){if(r.school.toLowerCase().indexOf(q)>=0) names[r.school]=1;});});
   return Object.keys(names).map(function(n){return {school:n,sports:schoolSportsRows(n)};}).sort(function(a,b){return b.sports.length-a.sports.length||a.school.localeCompare(b.school);}).slice(0,25);
@@ -206,7 +211,24 @@ function render(){
   if(blurb&&data.schoolCount) blurb.textContent="One search across all five races — "+data.schoolCount+" schools indexed. Follow a school and its football, basketball, baseball, and softball pictures sit together on this page.";
   var asof=document.getElementById("asOfLine"); if(asof) asof.textContent="Data as of "+(data.asOf||"");
   var inp=document.getElementById("school-search");
-  if(inp&&inp.value.trim().length>=2) renderSearch(inp.value);
+  if(inp&&inp.value.trim().length>=1) renderSearch(inp.value);
+}
+/* sports-search-fix-v1: one apply routine shared by typing, Search button, and Enter; a match jumps to the school's row. */
+function applySearch(jump){
+  var inp=document.getElementById("school-search"); if(!inp) return;
+  var q=inp.value||"";
+  var resEl=document.getElementById("searchResults");
+  if(q.trim().length>=1) renderSearch(q); else if(resEl) resEl.innerHTML="";
+  var cb=document.getElementById("clearSearchBtn"); if(cb) cb.style.display=q.trim()?"":"none";
+  if(!jump) return;
+  var res=searchSchools(q); if(!res.length) return;
+  var ql=q.trim().toLowerCase(), pick=null;
+  for(var i=0;i<res.length;i++){ if(res[i].school.toLowerCase()===ql){ pick=res[i]; break; } }
+  if(!pick&&res.length===1) pick=res[0];
+  if(!pick) return;
+  var rows=document.querySelectorAll('[data-school="'+pick.school+'"]');
+  var row=rows&&rows.length?rows[0]:null;
+  if(row){ if(row.scrollIntoView) row.scrollIntoView({behavior:"smooth",block:"center"}); if(row.classList) row.classList.add("flash"); setTimeout(function(){ if(row.classList) row.classList.remove("flash"); },2000); }
 }
 function renderSearch(q){
   var el=document.getElementById("searchResults"); if(!el) return;
@@ -273,7 +295,14 @@ if(typeof document!=="undefined"&&document.getElementById){
     if(o){ var v=o.getAttribute("data-open"); selected=v?v:null; render(); if(window.scrollTo) window.scrollTo(0,0); }
   });
   var inp=document.getElementById("school-search");
-  if(inp) inp.addEventListener("input",function(){ if(inp.value.trim().length>=2) renderSearch(inp.value); else {var el=document.getElementById("searchResults"); if(el) el.innerHTML="";} });
+  if(inp){
+    inp.addEventListener("input",function(){ applySearch(false); });
+    inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); applySearch(true); } });
+  }
+  var sb=document.getElementById("searchBtn");
+  if(sb) sb.addEventListener("click",function(){ applySearch(true); });
+  var csb=document.getElementById("clearSearchBtn");
+  if(csb) csb.addEventListener("click",function(){ if(inp) inp.value=""; applySearch(false); });
   var bb=document.getElementById("bundleBtn");
   if(bb) bb.addEventListener("click",function(){ var n=document.getElementById("bundleNote"); if(n) n.style.display=""; });
   var ac=document.getElementById("adClose");
