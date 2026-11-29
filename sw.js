@@ -1,6 +1,6 @@
-// cargaran-all-sports-postseason-bundle-v3 — cache-first shell; ESPN network-first.
-// sports-search-fix-v1, list-redesign-v1
-const CACHE = 'cargaran-all-sports-postseason-bundle-v3';
+// cargaran-all-sports-postseason-bundle-v4 — cache-first shell; ESPN network-first.
+// sports-search-fix-v1, list-redesign-v1, how-it-works-link-v1
+const CACHE = 'cargaran-all-sports-postseason-bundle-v4';
 const SHELL = ['./', './index.html', './data.js', './manifest.json', './icon-192.png', './icon-512.png', './icon-512-maskable.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
